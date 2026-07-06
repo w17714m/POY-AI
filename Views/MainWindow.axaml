@@ -1,0 +1,694 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:project_ia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1440" d:DesignHeight="960"
+        x:Class="project_ia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        ShowInTaskbar="False"
+        WindowDecorations="None"
+        Width="1440"
+        Height="960"
+        Background="White"
+        Title="project_ia">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+        <Style Selector="ScrollViewer">
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="80,*,360">
+
+        <!-- ===== LEFT SIDEBAR ===== -->
+        <Border Grid.Column="0"
+                Background="White"
+                BorderBrush="#E2E8F0"
+                BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="16,24">
+
+                <!-- Logo -->
+                <Border Width="48" Height="48" CornerRadius="16" Background="#4F46E5" ClipToBounds="True">
+                    <Image Source="/Assets/avalonia-logo.ico"
+                           Width="32" Height="32"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Stretch="Uniform"/>
+                </Border>
+
+                <!-- Nav Icons -->
+                <StackPanel Grid.Row="1" Spacing="8" HorizontalAlignment="Center" Margin="0,32,0,0">
+
+                    <!-- Chat - Active -->
+                    <Border Width="48" Height="48" CornerRadius="12" Background="#F1F5F9">
+                        <Image Source="/Assets/avalonia-logo.ico"
+                               Width="24" Height="24"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Stretch="Uniform"/>
+                    </Border>
+
+                    <!-- Search -->
+                    <Border Width="48" Height="48" CornerRadius="12" Background="Transparent">
+                        <Image Source="/Assets/avalonia-logo.ico"
+                               Width="24" Height="24"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Stretch="Uniform"
+                               Opacity="0.4"/>
+                    </Border>
+
+                    <!-- Folder -->
+                    <Border Width="48" Height="48" CornerRadius="12" Background="Transparent">
+                        <Image Source="/Assets/avalonia-logo.ico"
+                               Width="24" Height="24"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Stretch="Uniform"
+                               Opacity="0.4"/>
+                    </Border>
+
+                    <!-- Settings -->
+                    <Border Width="48" Height="48" CornerRadius="12" Background="Transparent">
+                        <Image Source="/Assets/avalonia-logo.ico"
+                               Width="24" Height="24"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Stretch="Uniform"
+                               Opacity="0.4"/>
+                    </Border>
+
+                </StackPanel>
+
+                <!-- Avatar bottom -->
+                <Border Grid.Row="2"
+                        Width="40"
+                        Height="40"
+                        CornerRadius="20"
+                        Background="#E2E8F0"
+                        HorizontalAlignment="Center"
+                        ClipToBounds="True">
+                    <Image Source="/Assets/avalonia-logo.ico"
+                           Width="28" Height="28"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Stretch="Uniform"/>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- ===== CENTER CHAT AREA ===== -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Background="White">
+
+            <!-- Header -->
+            <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="24,16">
+                <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <Border Width="36" Height="36" CornerRadius="18" Background="#4F46E5" ClipToBounds="True">
+                            <Image Source="/Assets/avalonia-logo.ico"
+                                   Width="24" Height="24"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Stretch="Uniform"/>
+                        </Border>
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="slothpilot 7"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="#0F172A"/>
+                            <TextBlock Text="Online"
+                                       FontSize="12"
+                                       Foreground="#22C55E"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="Download App"
+                            Padding="16,10"
+                            Background="#4F46E5"
+                            Foreground="White"
+                            BorderThickness="0"
+                            CornerRadius="10"
+                            FontSize="14"
+                            FontWeight="SemiBold"/>
+                </Grid>
+            </Border>
+
+            <!-- Messages -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                <StackPanel Margin="24,20" Spacing="24">
+
+                    <!-- AI greeting message -->
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" CornerRadius="16" Background="#4F46E5" ClipToBounds="True">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform"/>
+                            </Border>
+                            <TextBlock Text="slothpilot"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#0F172A"/>
+                            <TextBlock Text="10:22"
+                                       FontSize="11"
+                                       Foreground="#94A3B8"/>
+                        </StackPanel>
+                        <Border Background="#EEF2FF"
+                                CornerRadius="4,16,16,16"
+                                Padding="14,12"
+                                MaxWidth="420"
+                                Margin="42,0,0,0"
+                                HorizontalAlignment="Left">
+                            <TextBlock Text="Hello! I'm your personal AI Assistant Slothpilot."
+                                       Foreground="#334155"
+                                       FontSize="14"
+                                       LineHeight="22"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- AI long message -->
+                    <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" CornerRadius="16" Background="#4F46E5" ClipToBounds="True">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform"/>
+                            </Border>
+                            <TextBlock Text="slothpilot"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#0F172A"/>
+                            <TextBlock Text="10:23"
+                                       FontSize="11"
+                                       Foreground="#94A3B8"/>
+                        </StackPanel>
+                        <Border Background="#F8FAFC"
+                                CornerRadius="4,16,16,16"
+                                Padding="14,12"
+                                MaxWidth="620"
+                                Margin="42,0,0,0"
+                                HorizontalAlignment="Left">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Do Androids Dream of Electric Sheep? is a 1968 dystopian science fiction novel by Philip K. Dick."
+                                           TextWrapping="Wrap"
+                                           Foreground="#1E293B"
+                                           FontSize="14"
+                                           LineHeight="22"/>
+                                <TextBlock Text="Set in a post-apocalyptic San Francisco, the story unfolds after a devastating global war."
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="14"
+                                           LineHeight="22"/>
+                                <TextBlock Text="The novel explores androids and humans, empathy, identity, and status symbols through the eyes of bounty hunter Rick Deckard."
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="14"
+                                           LineHeight="22"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- AI link card message -->
+                    <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" CornerRadius="16" Background="#4F46E5" ClipToBounds="True">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform"/>
+                            </Border>
+                            <TextBlock Text="slothpilot"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#0F172A"/>
+                            <TextBlock Text="10:24"
+                                       FontSize="11"
+                                       Foreground="#94A3B8"/>
+                        </StackPanel>
+                        <Border Background="#F1F5F9"
+                                CornerRadius="4,16,16,16"
+                                Padding="0"
+                                MaxWidth="500"
+                                Margin="42,0,0,0"
+                                HorizontalAlignment="Left"
+                                ClipToBounds="True">
+                            <StackPanel>
+                                <Border Padding="14,12" Background="#F1F5F9">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="External Link Title"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="15"
+                                                   Foreground="#0F172A"/>
+                                        <TextBlock Text="External link description"
+                                                   Foreground="#475569"
+                                                   FontSize="13"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Fill="#4F46E5"
+                                                      Data="M14 2H2C1.73478 2 1.48043 2.10536 1.29289 2.29289C1.10536 2.48043 1 2.73478 1 3V13C1 13.2652 1.10536 13.5196 1.29289 13.7071C1.48043 13.8946 1.73478 14 2 14H14C14.2652 14 14.5196 13.8946 14.7071 13.7071C14.8946 13.5196 15 13.2652 15 13V3C15 2.73478 14.8946 2.48043 14.7071 2.29289C14.5196 2.10536 14.2652 2 14 2ZM6 4H10V12H6V4ZM4 12H2V4H4V12ZM14 12H12V4H14V12Z"/>
+                                            </Canvas>
+                                            <TextBlock Text="https://www.externallink.com"
+                                                       Foreground="#4F46E5"
+                                                       FontSize="13"
+                                                       FontWeight="Medium"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- User message (right aligned) with purple bubble -->
+                    <StackPanel Spacing="4" HorizontalAlignment="Right">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <TextBlock Text="02:25"
+                                       FontSize="11"
+                                       Foreground="#94A3B8"/>
+                            <TextBlock Text="You"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#0F172A"/>
+                            <Border Width="32" Height="32" CornerRadius="16" Background="#E2E8F0" ClipToBounds="True">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform" Opacity="0.6"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Link card (recipient style - purple) -->
+                        <Border Background="#4F46E5"
+                                CornerRadius="16,4,16,16"
+                                Padding="4"
+                                MaxWidth="460"
+                                HorizontalAlignment="Right">
+                            <Border Background="#4338CA"
+                                    CornerRadius="12"
+                                    Padding="12"
+                                    BorderBrush="#6366F1"
+                                    BorderThickness="1">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="External Link Title"
+                                                   FontWeight="Bold"
+                                                   FontSize="15"
+                                                   Foreground="White"/>
+                                        <TextBlock Text="External link description"
+                                                   Foreground="#A5B4FC"
+                                                   FontSize="12"/>
+                                    </StackPanel>
+                                    <Canvas Grid.Column="1" Width="24" Height="24" VerticalAlignment="Top" Margin="8,0,0,0">
+                                        <Path Fill="White"
+                                              Data="M8.20309 14.205L14.2031 8.20504C14.3077 8.1004 14.432 8.01739 14.5687 7.96075C14.7054 7.90412 14.852 7.87497 15 7.87497C15.148 7.87497 15.2945 7.90412 15.4312 7.96075C15.568 8.01739 15.6922 8.1004 15.7968 8.20504C15.9015 8.30969 15.9845 8.43392 16.0411 8.57065C16.0978 8.70738 16.1269 8.85392 16.1269 9.00192C16.1269 9.14991 16.0978 9.29646 16.0411 9.43318C15.9845 9.56991 15.9015 9.69415 15.7968 9.79879L9.79684 15.7988C9.5855 16.0101 9.29885 16.1289 8.99997 16.1289C8.70108 16.1289 8.41444 16.0101 8.20309 15.7988C7.99175 15.5874 7.87301 15.3008 7.87301 15.0019C7.87301 14.703 7.99175 14.4164 8.20309 14.205Z"/>
+                                    </Canvas>
+                                </Grid>
+                            </Border>
+                        </Border>
+
+                        <!-- Text message (white bubble) -->
+                        <Border Background="White"
+                                CornerRadius="16,4,16,16"
+                                Padding="14,12"
+                                MaxWidth="460"
+                                HorizontalAlignment="Right"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+                                           TextWrapping="Wrap"
+                                           Foreground="#1E293B"
+                                           FontSize="14"
+                                           LineHeight="20"/>
+                                <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+                                    <TextBlock Text="02:25"
+                                               FontSize="11"
+                                               Foreground="#475569"/>
+                                    <Canvas Width="16" Height="16">
+                                        <Path Fill="#475569"
+                                              Data="M9.52561 5.53489L3.92561 11.0349C3.78536 11.1727 3.5966 11.2499 3.39998 11.2499C3.20337 11.2499 3.01461 11.1727 2.87436 11.0349L0.474358 8.67802C0.335016 8.53886 0.256806 8.35028 0.256806 8.15338C0.256806 7.95648 0.335016 7.7679 0.474358 7.62874C0.613699 7.48958 0.802277 7.41137 0.999231 7.41137C1.19619 7.41137 1.38476 7.48958 1.52411 7.62874L3.40061 9.44864L8.47498 4.46489C8.61687 4.32549 8.80833 4.24816 9.00724 4.24992C9.20614 4.25167 9.3962 4.33237 9.53561 4.47427C9.67501 4.61616 9.75234 4.80761 9.75058 5.00652C9.74883 5.20543 9.66812 5.39549 9.52623 5.53489H9.52561ZM15.535 4.47239L9.39998 10.3219L8.90748 9.83814C8.76559 9.69874 8.57414 9.62141 8.37523 9.62317C8.17632 9.62492 7.98626 9.70563 7.84686 9.84752C7.70746 9.98941 7.63013 10.1809 7.63188 10.3798C7.63364 10.5787 7.71434 10.7687 7.85623 10.9081L8.87436 11.9081C9.01461 12.0459 9.20337 12.1231 9.39998 12.1231C9.5966 12.1231 9.78536 12.0459 9.92561 11.9081L15.5256 6.40814C15.5959 6.33911 15.6518 6.25693 15.6903 6.16627C15.7288 6.07561 15.7491 5.97826 15.75 5.87977C15.7508 5.78128 15.7323 5.68359 15.6954 5.59226C15.6585 5.50094 15.604 5.41777 15.535 5.34752V4.47239Z"/>
+                                    </Canvas>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Input area -->
+            <Border Grid.Row="2" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="24,14">
+                <Border Background="White"
+                        BorderBrush="#E2E8F0"
+                        BorderThickness="1"
+                        CornerRadius="20"
+                        Padding="16,10,12,10">
+                    <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                        <!-- TextBox input real -->
+                        <TextBox Grid.Column="0"
+                                 Watermark="Message to slothpilot..."
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 FontSize="15"
+                                 Foreground="#1E293B"
+                                 VerticalAlignment="Center"
+                                 AcceptsReturn="False"
+                                 MaxLines="1"/>
+
+                        <!-- Action buttons -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="8,0,0,0">
+                            <!-- Emoji button -->
+                            <Button Width="40" Height="40"
+                                    Background="Transparent"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="20"
+                                    Padding="0">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform"/>
+                            </Button>
+
+                            <!-- Audio/mic button -->
+                            <Button Width="40" Height="40"
+                                    Background="Transparent"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="20"
+                                    Padding="0">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform"/>
+                            </Button>
+
+                            <!-- Send button -->
+                            <Button Width="40" Height="40"
+                                    Background="#4F46E5"
+                                    BorderThickness="0"
+                                    CornerRadius="20"
+                                    Padding="0">
+                                <Image Source="/Assets/avalonia-logo.ico"
+                                       Width="22" Height="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Stretch="Uniform"/>
+                            </Button>
+
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Border>
+
+        </Grid>
+
+        <!-- ===== RIGHT PANEL ===== -->
+        <Border Grid.Column="2"
+                Background="White"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1,0,0,0">
+            <Grid RowDefinitions="*,Auto">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- User info section -->
+                    <Border Padding="20,24,20,16" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                        <StackPanel Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                <Border Width="44" Height="44" CornerRadius="22" Background="#E2E8F0" ClipToBounds="True">
+                                    <Image Source="/Assets/avalonia-logo.ico"
+                                           Width="32" Height="32"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Stretch="Uniform"/>
+                                </Border>
+                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="X_AE_A-13"
+                                               FontWeight="Bold"
+                                               FontSize="16"
+                                               Foreground="#0F172A"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <Image Source="/Assets/avalonia-logo.ico"
+                                               Width="14" Height="14"
+                                               VerticalAlignment="Center"
+                                               Stretch="Uniform"/>
+                                        <TextBlock Text="205 Tokens Left"
+                                                   Foreground="#4F46E5"
+                                                   FontSize="12"
+                                                   FontWeight="Medium"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Tabs: Main / Settings / Payment -->
+                    <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Padding="16,12" BorderBrush="#4F46E5" BorderThickness="0,0,0,2">
+                                <TextBlock Text="Main"
+                                           FontWeight="Bold"
+                                           FontSize="15"
+                                           Foreground="#1E293B"/>
+                            </Border>
+                            <Border Padding="16,12" BorderBrush="#E2E8F0" BorderThickness="0,0,0,2">
+                                <TextBlock Text="Settings"
+                                           FontWeight="Bold"
+                                           FontSize="15"
+                                           Foreground="#475569"/>
+                            </Border>
+                            <Border Padding="16,12" BorderBrush="#CBD5E1" BorderThickness="0,0,0,2">
+                                <TextBlock Text="Payment"
+                                           FontWeight="Bold"
+                                           FontSize="15"
+                                           Foreground="#475569"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Slothpilot GPT section -->
+                    <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,16,0,16">
+                        <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto" Margin="24,0,24,12">
+                                <TextBlock Text="Slothpilot GPT"
+                                           FontWeight="Bold"
+                                           FontSize="17"
+                                           Foreground="#1E293B"
+                                           VerticalAlignment="Center"/>
+                                <Image Grid.Column="1" Source="/Assets/avalonia-logo.ico"
+                                       Width="20" Height="20"
+                                       Stretch="Uniform" Opacity="0.3"/>
+                            </Grid>
+
+                            <!-- GPT items -->
+                            <!-- Slothpilot (active) -->
+                            <Border Margin="20,0" CornerRadius="12" Background="#EEF2FF" Padding="14,12" Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="32" Height="32" CornerRadius="16" Background="#4F46E5" ClipToBounds="True">
+                                        <Image Source="/Assets/avalonia-logo.ico"
+                                               Width="22" Height="22"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Stretch="Uniform"/>
+                                    </Border>
+                                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="Slothpilot"
+                                                   Foreground="#4338CA"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="14"/>
+                                        <TextBlock Text="General assistant"
+                                                   Foreground="#6366F1"
+                                                   FontSize="12"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Designer -->
+                            <Border Margin="20,6,20,0" CornerRadius="12" Background="#F8FAFC" Padding="14,12" Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="32" Height="32" CornerRadius="16" Background="#F1F5F9" ClipToBounds="True">
+                                        <Image Source="/Assets/avalonia-logo.ico"
+                                               Width="20" Height="20"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Stretch="Uniform" Opacity="0.6"/>
+                                    </Border>
+                                    <TextBlock Text="Designer"
+                                               Foreground="#334155"
+                                               FontWeight="Medium"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Vacation Planner -->
+                            <Border Margin="20,6,20,0" CornerRadius="12" Background="#F8FAFC" Padding="14,12" Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="32" Height="32" CornerRadius="16" Background="#F1F5F9" ClipToBounds="True">
+                                        <Image Source="/Assets/avalonia-logo.ico"
+                                               Width="20" Height="20"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Stretch="Uniform" Opacity="0.6"/>
+                                    </Border>
+                                    <TextBlock Text="Vacation Planner"
+                                               Foreground="#334155"
+                                               FontWeight="Medium"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Cooking Assistant -->
+                            <Border Margin="20,6,20,0" CornerRadius="12" Background="#F8FAFC" Padding="14,12" Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="32" Height="32" CornerRadius="16" Background="#F1F5F9" ClipToBounds="True">
+                                        <Image Source="/Assets/avalonia-logo.ico"
+                                               Width="20" Height="20"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Stretch="Uniform" Opacity="0.6"/>
+                                    </Border>
+                                    <TextBlock Text="Cooking Assistant"
+                                               Foreground="#334155"
+                                               FontWeight="Medium"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Recent Chats section -->
+                    <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,16,0,8">
+                        <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto" Margin="24,0,24,12">
+                                <TextBlock Text="Recent Chats"
+                                           FontWeight="Bold"
+                                           FontSize="17"
+                                           Foreground="#1E293B"
+                                           VerticalAlignment="Center"/>
+                                <Image Grid.Column="1" Source="/Assets/avalonia-logo.ico"
+                                       Width="20" Height="20"
+                                       Stretch="Uniform" Opacity="0.4"/>
+                            </Grid>
+
+                            <!-- Chat items -->
+                            <Border Padding="24,10" Cursor="Hand">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="How to get fit without doing any fitness?"
+                                               TextWrapping="Wrap"
+                                               Foreground="#334155"
+                                               FontSize="13"
+                                               FontWeight="Medium"/>
+                                    <TextBlock Text="2m ago"
+                                               Foreground="#94A3B8"
+                                               FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Padding="24,10" Cursor="Hand">
+                                <TextBlock Text="Hacking FBI Server with raspberry pi"
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="13"
+                                           FontWeight="Medium"/>
+                            </Border>
+                            <Border Padding="24,10" Cursor="Hand">
+                                <TextBlock Text="Compsci SICP Tutorial course"
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="13"
+                                           FontWeight="Medium"/>
+                            </Border>
+                            <Border Padding="24,10" Cursor="Hand">
+                                <TextBlock Text="Proxy failure troubleshooting"
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="13"
+                                           FontWeight="Medium"/>
+                            </Border>
+                            <Border Padding="24,10" Cursor="Hand">
+                                <TextBlock Text="Wake me up when september ends"
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="13"
+                                           FontWeight="Medium"/>
+                            </Border>
+                            <Border Padding="24,10" Cursor="Hand">
+                                <TextBlock Text="Best Oasis songs top 100 of all time"
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="13"
+                                           FontWeight="Medium"/>
+                            </Border>
+                            <Border Padding="24,10" Cursor="Hand">
+                                <TextBlock Text="Fix SSL/TLS Error"
+                                           TextWrapping="Wrap"
+                                           Foreground="#334155"
+                                           FontSize="13"
+                                           FontWeight="Medium"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Opacity slider -->
+            <Border Grid.Row="1"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="0,1,0,0"
+                    Padding="20,14">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Transparencia"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#475569"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="OpacityLabel"
+                                   Grid.Column="1"
+                                   Text="100%"
+                                   FontSize="12"
+                                   Foreground="#94A3B8"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Slider x:Name="OpacitySlider"
+                            Minimum="0.1"
+                            Maximum="1.0"
+                            Value="1.0"
+                            TickFrequency="0.05"
+                            IsSnapToTickEnabled="True"
+                            Foreground="#4F46E5"
+                            ValueChanged="OpacitySlider_ValueChanged"/>
+                </StackPanel>
+            </Border>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</Window>
